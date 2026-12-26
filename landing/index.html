@@ -470,22 +470,15 @@ section { padding: clamp(64px, 10vh, 118px) 0; }
 
 /* ---------- MANIFIESTO (crema) ---------- */
 .manifesto { border-top: 1px solid var(--line); }
-.mf-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-.manifesto .s-head { font-size: clamp(30px, 4vw, 52px); max-width: 820px; }
+.mf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.manifesto .s-head { font-size: clamp(30px, 4vw, 52px); max-width: 900px; }
 .manifesto .s-head em { font-style: italic; font-weight: 200; color: var(--acc); }
-.manifesto p.big { margin-top: 30px; font-size: clamp(22px, 2.5vw, 32px); font-weight: 200; line-height: 1.3; letter-spacing: -0.01em; color: var(--txt); max-width: 720px; }
+.manifesto p.big { margin-top: 30px; font-size: clamp(22px, 2.5vw, 32px); font-weight: 200; line-height: 1.3; letter-spacing: -0.01em; color: var(--txt); max-width: 860px; }
 .manifesto p.big b { font-weight: 700; color: var(--acc); }
 .manifesto p.big em { font-style: italic; font-weight: 200; color: var(--acc); }
 .mf-sub { margin-top: 24px; font-size: 18px; color: var(--muted); max-width: 520px; }
 .mf-sub strong { color: var(--txt); font-weight: 500; }
 @media (max-width: 900px) { .mf-grid { grid-template-columns: 1fr; } }
-
-/* ---------- ESTRELLA 3D (manifiesto) ---------- */
-.bleed-3d { position: relative; width: min(100%, 440px); aspect-ratio: 1; justify-self: center; pointer-events: none; }
-.bleed-3d svg { width: 100%; height: 100%; display: block; opacity: .95; }
-.bleed-3d canvas { width: 100%; height: 100%; display: block; }
-.bleed-3d.is-ready svg { display: none; }
-@media (max-width: 900px) { .bleed-3d { width: min(62vw, 270px); margin-top: 4px; } }
 
 /* ---------- COMO TRABAJAMOS ---------- */
 .how { border-top: 1px solid var(--line); }
@@ -930,9 +923,6 @@ footer { border-top: 1px solid var(--line); padding: 56px 0; }
       <h2 class="s-head disp">Ayudo a marcas a <em>comunicar con sentido</em>, desde la estrategia.</h2>
       <p class="big">La estrategia y la creatividad viven en la <b>misma cabeza</b>, no en dos departamentos pasándose briefs. El branding no es un manual que termina en un cajón. Es una <em>herramienta real de coherencia y crecimiento</em>.</p>
       <p class="mf-sub">Si tienes un negocio sólido pero tu marca no lo comunica como merece, trabajamos juntos: <strong>estrategia, identidad y dirección creativa a medida.</strong></p>
-    </div>
-    <div class="bleed-3d" id="star3d" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="#d4607c"><path d="M12 0c1 6 5 10 12 12-7 2-11 6-12 12-1-6-5-10-12-12 7-2 11-6 12-12z"/></svg>
     </div>
   </div>
 </section>
@@ -2092,69 +2082,6 @@ footer { border-top: 1px solid var(--line); padding: 56px 0; }
     });
   });
 })();
-</script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module">
-// Momento 3D: el ✦ de la marca, generado con codigo (sin archivos de modelo). Se carga solo al acercarse.
-const host = document.getElementById('star3d');
-if (host) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started = false;
-  const io = new IntersectionObserver(async (es) => {
-    if (es[0].isIntersecting && !started) { started = true; io.disconnect(); try { await init(); } catch (e) { /* queda el ✦ plano */ } }
-  }, { rootMargin: '300px' });
-  io.observe(host);
-
-  async function init() {
-    const THREE = await import('three');
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
-    host.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50); camera.position.z = 6.4;
-
-    const shape = new THREE.Shape();
-    shape.moveTo(0, 1);
-    shape.quadraticCurveTo(0.1, 0.1, 1, 0);
-    shape.quadraticCurveTo(0.1, -0.1, 0, -1);
-    shape.quadraticCurveTo(-0.1, -0.1, -1, 0);
-    shape.quadraticCurveTo(-0.1, 0.1, 0, 1);
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.26, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.06, bevelSegments: 8, curveSegments: 64 });
-    geo.center();
-    const mat = new THREE.MeshPhysicalMaterial({ color: 0xd4607c, metalness: 0.15, roughness: 0.34, clearcoat: 0.85, clearcoatRoughness: 0.22 });
-    const star = new THREE.Mesh(geo, mat);
-    const group = new THREE.Group(); group.add(star); group.scale.setScalar(1.25); scene.add(group);
-
-    scene.add(new THREE.AmbientLight(0xffe6ec, 0.8));
-    const key = new THREE.DirectionalLight(0xfff0e0, 3.2); key.position.set(3, 4, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x8c1e37, 2.6); rim.position.set(-4, -1, -3); scene.add(rim);
-
-    function size() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-    size(); new ResizeObserver(size).observe(host);
-    host.classList.add('is-ready');
-
-    if (reduce) { group.rotation.set(-0.15, 0.55, 0); renderer.render(scene, camera); return; }
-
-    let visible = true, px = 0, py = 0, tx = 0, ty = 0;
-    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(host);
-    addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 0.7; ty = (e.clientY / innerHeight - 0.5) * 0.5; }, { passive: true });
-    const t0 = performance.now();
-    (function loop() {
-      requestAnimationFrame(loop);
-      if (!visible || document.hidden) return;
-      const t = (performance.now() - t0) / 1000;
-      const r = host.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-      px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-      group.rotation.y = p * Math.PI * 2.4 + t * 0.28 + px;
-      group.rotation.x = -0.15 + py;
-      group.position.y = Math.sin(t * 0.9) * 0.06;
-      renderer.render(scene, camera);
-    })();
-  }
-}
 </script>
 <script>
 (function(){
