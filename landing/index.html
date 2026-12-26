@@ -266,28 +266,54 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
   .hero-inner { padding: clamp(48px,9vh,90px) 0 clamp(36px,6vh,60px); max-width: none; }
 }
 
-/* ---------- TRABAJO REAL (video) ---------- */
+/* ---------- TRABAJO REAL (carrusel de videos) ---------- */
 .work { border-top: 1px solid var(--line); }
-.work .s-head { max-width: 900px; }
-.work .s-head em { font-style: italic; font-weight: 200; color: var(--acc); }
-.work-video { position: relative; margin-top: 40px; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #f3efe7; box-shadow: 0 22px 54px var(--shadow); }
+.vc { position: relative; margin-top: 8px; }
+.vc-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% - 72px); grid-template-rows: auto auto auto; column-gap: 20px; row-gap: 22px;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 6px; }
+.vc-track::-webkit-scrollbar { display: none; }
+.vc-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; scroll-snap-align: start; min-width: 0; }
+.vc-card:last-child { scroll-snap-align: end; }
+@supports not (grid-template-rows: subgrid) { .vc-card { display: flex; flex-direction: column; gap: 22px; grid-row: 1 / span 3; } }
+.vc-title { font-size: clamp(26px, 3.6vw, 46px); max-width: 880px; margin: 0; }
+.vc-title em { font-style: italic; font-weight: 200; color: var(--acc); }
+.work-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #f3efe7; box-shadow: 0 18px 26px -18px var(--shadow); }
 .work-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.work-sound, .work-pp { position: absolute; bottom: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; cursor: pointer;
+.work-sound, .work-pp, .vc-arrow { position: absolute; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; cursor: pointer;
   background: rgba(26,26,26,.78); color: #f5f1ea; font: inherit; font-size: 14px; font-weight: 500; backdrop-filter: blur(8px); border-radius: 999px; transition: background .2s ease, transform .2s ease; }
-.work-sound { left: 14px; padding: 0 18px 0 14px; }
-.work-pp { right: 14px; width: 44px; padding: 0; }
+.work-sound { left: 14px; bottom: 14px; padding: 0 18px 0 14px; }
+.work-pp { right: 14px; bottom: 14px; width: 44px; padding: 0; }
+.vc-arrow { top: 50%; width: 48px; height: 48px; padding: 0; transform: translateY(-50%); }
+.vc-prev { left: 14px; }
+.vc-next { right: 14px; }
+.vc-card:not(.is-active) .work-sound, .vc-card:not(.is-active) .work-pp, .vc-card:not(.is-active) .vc-arrow { opacity: 0; visibility: hidden; pointer-events: none; }
+.work-sound, .work-pp, .vc-arrow { transition: background .2s ease, transform .2s ease, opacity .25s ease, visibility .25s ease; }
 .work-sound:hover, .work-pp:hover { background: var(--acc); transform: translateY(-2px); }
+.vc-arrow:hover { background: var(--acc); transform: translateY(-50%) scale(1.06); }
 .work-sound svg { width: 20px; height: 20px; flex: 0 0 auto; }
 .work-pp svg { width: 20px; height: 20px; }
+.vc-arrow svg { width: 22px; height: 22px; }
 .work-sound .w-on { display: none; }
 .work-sound[aria-pressed="true"] .w-on { display: block; }
 .work-sound[aria-pressed="true"] .w-off { display: none; }
 .work-pp .i-play { display: none; }
 .work-pp.is-paused .i-pause { display: none; }
 .work-pp.is-paused .i-play { display: block; margin-left: 2px; }
-.work-text { margin-top: 22px; text-align: center; color: var(--muted); font-size: 18px; }
-.work-cta { margin-top: 22px; display: flex; justify-content: center; }
-@media (max-width: 640px) { .work-video { border-radius: 16px; margin-top: 28px; } .work-sound { left: 10px; bottom: 10px; font-size: 13.5px; } .work-pp { right: 10px; bottom: 10px; } }
+.work-text { text-align: center; color: var(--muted); font-size: 18px; margin: 0; }
+.vc-dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
+.vc-dot { position: relative; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; padding: 0; }
+.vc-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--line); transition: background .2s ease, transform .2s ease; }
+.vc-dot:hover::after { background: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+.vc-dot.is-active::after { background: var(--acc); transform: scale(1.3); }
+.work-cta { margin-top: 10px; display: flex; justify-content: center; }
+@media (max-width: 640px) {
+  .vc-track { grid-auto-columns: calc(100% - 44px); column-gap: 14px; row-gap: 18px; }
+  .work-video { border-radius: 16px; }
+  .work-sound { left: 10px; bottom: 10px; font-size: 13.5px; }
+  .work-pp { right: 10px; bottom: 10px; }
+}
+@media (hover: none), (max-width: 640px) { .vc-arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vc-track { scroll-behavior: auto; } }
 
 /* ---------- BANDA EN BUCLE ---------- */
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -1020,25 +1046,57 @@ footer { border-top: 1px solid var(--line); padding: 56px 0; }
   </div>
 </section>
 
-<!-- TRABAJO REAL: video de Komagocho -->
+<!-- TRABAJO REAL: carrusel de dos videos (Komagocho y Pabellon) -->
 <section class="work" id="trabajo" aria-labelledby="trabajo-t">
   <div class="wrap">
-    <div class="eyebrow"><span class="mono">Trabajo real</span></div>
-    <h2 id="trabajo-t" class="s-head disp">Del Táchira a Carolina del Norte, <em>sin perder el acento.</em></h2>
-    <div class="work-video" id="workVideo">
-      <video id="komaVideo" muted loop playsinline preload="none" poster="video/komagocho-portada.jpg" aria-label="Video de Komagocho: web, menú y marca">
-        <source src="video/komagocho-web.mp4" type="video/mp4" />
-      </video>
-      <button type="button" class="work-sound" id="komaSound" aria-label="Activar sonido" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
-        <span id="komaSoundTxt">Activar sonido</span>
-      </button>
-      <button type="button" class="work-pp" id="komaPP" aria-label="Pausar video">
-        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </button>
+    <div class="eyebrow"><span class="mono" id="trabajo-t">Trabajo real</span></div>
+    <div class="vc" id="workCarousel" role="region" aria-roledescription="carrusel" aria-label="Trabajo real: videos de Komagocho y Pabellón">
+      <div class="vc-track" id="vcTrack" tabindex="0">
+
+        <article class="vc-card" role="group" aria-roledescription="diapositiva" aria-label="1 de 2: Komagocho">
+          <h2 class="s-head disp vc-title">Del Táchira a Carolina del Norte, <em>sin perder el acento.</em></h2>
+          <div class="work-video">
+            <video id="komaVideo" muted loop playsinline preload="none" poster="video/komagocho-portada.jpg" aria-label="Video de Komagocho: web, menú y marca">
+              <source src="video/komagocho-web.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="work-sound" id="komaSound" aria-label="Activar sonido" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
+              <span id="komaSoundTxt">Activar sonido</span>
+            </button>
+            <button type="button" class="work-pp" aria-label="Pausar video">
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="vc-arrow vc-next" aria-label="Ver el siguiente video: Pabellón">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="work-text">Web, menú y marca para Komagocho.</p>
+        </article>
+
+        <article class="vc-card" role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Pabellón">
+          <h2 class="s-head disp vc-title">Venezuela en <em>ocho caras.</em></h2>
+          <div class="work-video">
+            <video id="pabVideo" muted loop playsinline preload="none" poster="video/pabellon-portada.jpg" aria-label="Video de Pabellón: diseño de menú e ilustración">
+              <source src="video/pabellon-web.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="work-pp" aria-label="Pausar video">
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" class="vc-arrow vc-prev" aria-label="Ver el video anterior: Komagocho">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+          </div>
+          <p class="work-text">Diseño de menú e ilustración para Pabellón.</p>
+        </article>
+
+      </div>
     </div>
-    <p class="work-text">Web, menú y marca para Komagocho.</p>
+    <div class="vc-dots" role="group" aria-label="Elegir video">
+      <button type="button" class="vc-dot is-active" aria-label="Ver Komagocho" aria-current="true"></button>
+      <button type="button" class="vc-dot" aria-label="Ver Pabellón"></button>
+    </div>
     <div class="work-cta"><a class="btn" href="receta-de-marca.html">Quiero algo así para mi marca →</a></div>
   </div>
 </section>
@@ -2100,40 +2158,65 @@ if (host) {
 </script>
 <script>
 (function(){
-  var v=document.getElementById('komaVideo'), box=document.getElementById('workVideo');
-  var snd=document.getElementById('komaSound'), sndTxt=document.getElementById('komaSoundTxt'), pp=document.getElementById('komaPP');
-  if(!v||!box||!snd||!pp) return;
+  var root=document.getElementById('workCarousel'), track=document.getElementById('vcTrack');
+  if(!root||!track) return;
+  var cards=[].slice.call(track.querySelectorAll('.vc-card'));
+  var dots=[].slice.call(document.querySelectorAll('.vc-dot'));
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var userPaused=false, inView=false;
-  function syncPP(){
-    var paused=v.paused;
-    pp.classList.toggle('is-paused',paused);
-    pp.setAttribute('aria-label',paused?'Reproducir video':'Pausar video');
-  }
-  function syncSound(){
-    var on=!v.muted;
-    snd.setAttribute('aria-pressed',on?'true':'false');
-    snd.setAttribute('aria-label',on?'Silenciar':'Activar sonido');
-    sndTxt.textContent=on?'Silenciar':'Activar sonido';
-  }
-  function tryPlay(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  v.addEventListener('play',syncPP); v.addEventListener('pause',syncPP);
-  pp.addEventListener('click',function(){
-    if(v.paused){ userPaused=false; tryPlay(); } else { userPaused=true; v.pause(); }
+  var inView=false, active=0, ticking=false;
+  var items=cards.map(function(c){
+    return { v:c.querySelector('video'), pp:c.querySelector('.work-pp'), snd:c.querySelector('.work-sound'),
+             sndTxt:c.querySelector('.work-sound span'), userPaused:false };
   });
-  snd.addEventListener('click',function(){
-    if(v.muted){ v.muted=false; try{ v.currentTime=10; }catch(e){} userPaused=false; tryPlay(); }
-    else { v.muted=true; }
-    syncSound();
+  function tryPlay(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function syncPP(it){ var paused=it.v.paused; it.pp.classList.toggle('is-paused',paused); it.pp.setAttribute('aria-label',paused?'Reproducir video':'Pausar video'); }
+  function syncSound(it){ if(!it.snd) return; var on=!it.v.muted; it.snd.setAttribute('aria-pressed',on?'true':'false'); it.snd.setAttribute('aria-label',on?'Silenciar':'Activar sonido'); it.sndTxt.textContent=on?'Silenciar':'Activar sonido'; }
+  function apply(){
+    items.forEach(function(it,i){
+      var visible=(i===active);
+      if(!visible && !it.v.muted){ it.v.muted=true; syncSound(it); }
+      if(visible && inView && !it.userPaused && !reduce){ tryPlay(it.v); }
+      else if(!it.v.paused){ it.v.pause(); }
+    });
+  }
+  function maxScroll(){ return Math.max(0, track.scrollWidth-track.clientWidth); }
+  function targetLeft(i){ return Math.min(maxScroll(), cards[i].offsetLeft-cards[0].offsetLeft); }
+  function go(i){ i=Math.max(0,Math.min(cards.length-1,i)); track.scrollTo({left:targetLeft(i), behavior:reduce?'auto':'smooth'}); }
+  function update(){
+    ticking=false;
+    var best=0, bd=Infinity;
+    cards.forEach(function(c,i){ var d=Math.abs(track.scrollLeft-targetLeft(i)); if(d<bd){ bd=d; best=i; } });
+    if(best!==active){ active=best; apply(); }
+    cards.forEach(function(c,i){ c.classList.toggle('is-active',i===active); });
+    dots.forEach(function(d,i){ var on=(i===active); d.classList.toggle('is-active',on); if(on) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+  }
+  track.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  window.addEventListener('resize',update);
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){ go(i); }); });
+  [].slice.call(root.querySelectorAll('.vc-next')).forEach(function(b){ b.addEventListener('click',function(){ go(active+1); }); });
+  [].slice.call(root.querySelectorAll('.vc-prev')).forEach(function(b){ b.addEventListener('click',function(){ go(active-1); }); });
+  track.addEventListener('keydown',function(e){
+    if(e.target!==track) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(active+1); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); go(active-1); }
+  });
+  items.forEach(function(it){
+    it.v.addEventListener('play',function(){ syncPP(it); });
+    it.v.addEventListener('pause',function(){ syncPP(it); });
+    it.pp.addEventListener('click',function(){ if(it.v.paused){ it.userPaused=false; tryPlay(it.v); } else { it.userPaused=true; it.v.pause(); } });
+    if(it.snd){
+      it.snd.addEventListener('click',function(){
+        if(it.v.muted){ it.v.muted=false; try{ it.v.currentTime=10; }catch(e){} it.userPaused=false; tryPlay(it.v); }
+        else { it.v.muted=true; }
+        syncSound(it);
+      });
+    }
+    syncPP(it); syncSound(it);
   });
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      inView=es[0].isIntersecting;
-      if(inView){ if(!reduce && !userPaused) tryPlay(); }
-      else if(!v.paused){ v.pause(); }
-    },{threshold:0.35}).observe(box);
+    new IntersectionObserver(function(es){ inView=es[0].isIntersecting; apply(); },{threshold:0.35}).observe(root);
   }
-  syncPP(); syncSound();
+  update();
 })();
 </script>
 <!-- MOVIMIENTO: GSAP (local, licencia estándar gratuita). Sin JS o con reduced-motion, todo se ve en reposo. -->
