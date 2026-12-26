@@ -266,6 +266,28 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
   .hero-inner { padding: clamp(48px,9vh,90px) 0 clamp(36px,6vh,60px); max-width: none; }
 }
 
+/* ---------- TRABAJO REAL (video) ---------- */
+.work .s-head { max-width: 900px; }
+.work .s-head em { font-style: italic; font-weight: 200; color: var(--acc); }
+.work-video { position: relative; margin-top: 40px; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #f3efe7; box-shadow: 0 22px 54px var(--shadow); }
+.work-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.work-sound, .work-pp { position: absolute; bottom: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; cursor: pointer;
+  background: rgba(26,26,26,.78); color: #f5f1ea; font: inherit; font-size: 14px; font-weight: 500; backdrop-filter: blur(8px); border-radius: 999px; transition: background .2s ease, transform .2s ease; }
+.work-sound { left: 14px; padding: 0 18px 0 14px; }
+.work-pp { right: 14px; width: 44px; padding: 0; }
+.work-sound:hover, .work-pp:hover { background: var(--acc); transform: translateY(-2px); }
+.work-sound svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.work-pp svg { width: 20px; height: 20px; }
+.work-sound .w-on { display: none; }
+.work-sound[aria-pressed="true"] .w-on { display: block; }
+.work-sound[aria-pressed="true"] .w-off { display: none; }
+.work-pp .i-play { display: none; }
+.work-pp.is-paused .i-pause { display: none; }
+.work-pp.is-paused .i-play { display: block; margin-left: 2px; }
+.work-text { margin-top: 22px; text-align: center; color: var(--muted); font-size: 18px; }
+.work-cta { margin-top: 22px; display: flex; justify-content: center; }
+@media (max-width: 640px) { .work-video { border-radius: 16px; margin-top: 28px; } .work-sound { left: 10px; bottom: 10px; font-size: 13.5px; } .work-pp { right: 10px; bottom: 10px; } }
+
 /* ---------- BANDA EN BUCLE ---------- */
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .marq { padding: clamp(28px, 5vh, 52px) 0; border-bottom: 1px solid var(--line); overflow: hidden; position: relative; }
@@ -858,6 +880,29 @@ footer { border-top: 1px solid var(--line); padding: 56px 0; }
     </div>
   </div>
 </header>
+
+<!-- TRABAJO REAL: video de Komagocho -->
+<section class="work" id="trabajo" aria-labelledby="trabajo-t">
+  <div class="wrap">
+    <div class="eyebrow"><span class="mono">Trabajo real</span></div>
+    <h2 id="trabajo-t" class="s-head disp">Del Táchira a Carolina del Norte, <em>sin perder el acento.</em></h2>
+    <div class="work-video" id="workVideo">
+      <video id="komaVideo" muted loop playsinline preload="none" poster="video/komagocho-portada.jpg" aria-label="Video de Komagocho: web, menú y marca">
+        <source src="video/komagocho-web.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="work-sound" id="komaSound" aria-label="Activar sonido" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
+        <span id="komaSoundTxt">Activar sonido</span>
+      </button>
+      <button type="button" class="work-pp" id="komaPP" aria-label="Pausar video">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <p class="work-text">Web, menú y marca para Komagocho.</p>
+    <div class="work-cta"><a class="btn" href="receta-de-marca.html">Quiero algo así para mi marca →</a></div>
+  </div>
+</section>
 
 <!-- BANDA EN BUCLE: Lo que hago -->
 <section class="marq" id="hago" aria-labelledby="hago-t">
@@ -2051,6 +2096,44 @@ if (host) {
     })();
   }
 }
+</script>
+<script>
+(function(){
+  var v=document.getElementById('komaVideo'), box=document.getElementById('workVideo');
+  var snd=document.getElementById('komaSound'), sndTxt=document.getElementById('komaSoundTxt'), pp=document.getElementById('komaPP');
+  if(!v||!box||!snd||!pp) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var userPaused=false, inView=false;
+  function syncPP(){
+    var paused=v.paused;
+    pp.classList.toggle('is-paused',paused);
+    pp.setAttribute('aria-label',paused?'Reproducir video':'Pausar video');
+  }
+  function syncSound(){
+    var on=!v.muted;
+    snd.setAttribute('aria-pressed',on?'true':'false');
+    snd.setAttribute('aria-label',on?'Silenciar':'Activar sonido');
+    sndTxt.textContent=on?'Silenciar':'Activar sonido';
+  }
+  function tryPlay(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  v.addEventListener('play',syncPP); v.addEventListener('pause',syncPP);
+  pp.addEventListener('click',function(){
+    if(v.paused){ userPaused=false; tryPlay(); } else { userPaused=true; v.pause(); }
+  });
+  snd.addEventListener('click',function(){
+    if(v.muted){ v.muted=false; try{ v.currentTime=10; }catch(e){} userPaused=false; tryPlay(); }
+    else { v.muted=true; }
+    syncSound();
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      inView=es[0].isIntersecting;
+      if(inView){ if(!reduce && !userPaused) tryPlay(); }
+      else if(!v.paused){ v.pause(); }
+    },{threshold:0.35}).observe(box);
+  }
+  syncPP(); syncSound();
+})();
 </script>
 <!-- MOVIMIENTO: GSAP (local, licencia estándar gratuita). Sin JS o con reduced-motion, todo se ve en reposo. -->
 <script src="vendor/gsap.min.js"></script>
