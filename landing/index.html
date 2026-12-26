@@ -267,6 +267,7 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 }
 
 /* ---------- TRABAJO REAL (video) ---------- */
+.work { border-top: 1px solid var(--line); }
 .work .s-head { max-width: 900px; }
 .work .s-head em { font-style: italic; font-weight: 200; color: var(--acc); }
 .work-video { position: relative; margin-top: 40px; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #f3efe7; box-shadow: 0 22px 54px var(--shadow); }
@@ -881,29 +882,6 @@ footer { border-top: 1px solid var(--line); padding: 56px 0; }
   </div>
 </header>
 
-<!-- TRABAJO REAL: video de Komagocho -->
-<section class="work" id="trabajo" aria-labelledby="trabajo-t">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">Trabajo real</span></div>
-    <h2 id="trabajo-t" class="s-head disp">Del Táchira a Carolina del Norte, <em>sin perder el acento.</em></h2>
-    <div class="work-video" id="workVideo">
-      <video id="komaVideo" muted loop playsinline preload="none" poster="video/komagocho-portada.jpg" aria-label="Video de Komagocho: web, menú y marca">
-        <source src="video/komagocho-web.mp4" type="video/mp4" />
-      </video>
-      <button type="button" class="work-sound" id="komaSound" aria-label="Activar sonido" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
-        <span id="komaSoundTxt">Activar sonido</span>
-      </button>
-      <button type="button" class="work-pp" id="komaPP" aria-label="Pausar video">
-        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-    </div>
-    <p class="work-text">Web, menú y marca para Komagocho.</p>
-    <div class="work-cta"><a class="btn" href="receta-de-marca.html">Quiero algo así para mi marca →</a></div>
-  </div>
-</section>
-
 <!-- BANDA EN BUCLE: Lo que hago -->
 <section class="marq" id="hago" aria-labelledby="hago-t">
   <h2 id="hago-t" class="sr-only">Lo que hago</h2>
@@ -1039,6 +1017,29 @@ footer { border-top: 1px solid var(--line); padding: 56px 0; }
       </div>
     </div>
     <p class="s-sub">Cada proyecto se cotiza a medida, porque ninguna marca seria cabe en una plantilla. <a class="acc js-contact-btn" href="mailto:gabrielacontrerasredes@gmail.com" data-subject="Servicios, Hablemos del tuyo" style="font-weight:500;text-decoration:none;">Hablemos del tuyo →</a></p>
+  </div>
+</section>
+
+<!-- TRABAJO REAL: video de Komagocho -->
+<section class="work" id="trabajo" aria-labelledby="trabajo-t">
+  <div class="wrap">
+    <div class="eyebrow"><span class="mono">Trabajo real</span></div>
+    <h2 id="trabajo-t" class="s-head disp">Del Táchira a Carolina del Norte, <em>sin perder el acento.</em></h2>
+    <div class="work-video" id="workVideo">
+      <video id="komaVideo" muted loop playsinline preload="none" poster="video/komagocho-portada.jpg" aria-label="Video de Komagocho: web, menú y marca">
+        <source src="video/komagocho-web.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="work-sound" id="komaSound" aria-label="Activar sonido" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
+        <span id="komaSoundTxt">Activar sonido</span>
+      </button>
+      <button type="button" class="work-pp" id="komaPP" aria-label="Pausar video">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <p class="work-text">Web, menú y marca para Komagocho.</p>
+    <div class="work-cta"><a class="btn" href="receta-de-marca.html">Quiero algo así para mi marca →</a></div>
   </div>
 </section>
 
